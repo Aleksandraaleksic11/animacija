@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animacija</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+           
+        }
+        .container{
+            position: relative;
+            
+            width: 300px;
+            height: 300px;
+            justify-content: center;
+        }
+        body{
+            background-color: #050210;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            
+            
+        }
+        .circle{
+            width: 280px;
+            height: 280px;
+            background: linear-gradient(45deg, #fb5dad, #55fb9f, #b97aff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            animation: rotate 2s linear infinite;
+            border-radius: 50%;
+        }
+        .circle::before{
+            content: " ";
+            position:absolute;
+            width:250px;
+            height:250px;
+            background-color: #050210;
+            border-radius: 50%;
+        }
+        .glow{
+            width:270px;
+            height:270px;
+            border-radius: 50%;
+            background:linear-gradient(45deg, #fb5dad, #55fb9f, #b97aff);
+            filter:blur(20px);
+            position: absolute;
+            animation:glow-rotate 2s infinite;
+        
+        }
+
+        .pulsing{
+            position: absolute;
+            width:100px;
+            height:100px;
+            border-radius: 50%;
+            border: 3px solid rgb(70, 63, 63);
+            animation: pulse 3s infinite;
+            filter:opacity(70%);
+
+        }
+
+        .pulsing-delay{
+            animation-delay: 2s;
+            
+        }
+        @keyframes pulse{
+            0%{
+                transform:scale(0);
+                opacity: 0.8;
+            }
+            100%{
+                transform: scale(2);
+                opacity: 0;
+            }
+        }
+        @keyframes rotate{
+            0%{transform:rotate(0deg);
+            }
+            100%{transform:rotate(360deg);}
+
+        }
+        @keyframes glow-rotate{
+            0%{
+                transform:rotate(0deg);
+
+            }
+            100%{
+                transform:rotate(360deg);
+            }
+        }
+ 
+
+
+    </style>
+   
+</head>
+<body>
+
+    <div class="container">
+    <div class="glow"></div>
+    <div class="circle">
+        <span class="pulsing"></span>
+        <span class="pulsing-delay"></span>
+    </div>
+</div>
+
+    
+</body>
+</html>
